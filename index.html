@@ -656,22 +656,48 @@
           </span
           ><span class="equal">* Equal contribution</span>
         </div>
-        <div class="actions">
+        <!-- <div class="actions">
           <a class="pill" href="https://arxiv.org/abs/2611.14881"
             ><i aria-hidden="true" class="fa-solid fa-file-pdf"></i> Paper</a
           ><a
             class="pill"
             href="https://huggingface.co/datasets/mlirbench/MLIRBench"
-            ><i aria-hidden="true" class="fa-solid fa-database"></i> Dataset</a
+            ><i aria-hidden="true" class="fa-solid fa-database"></i>Dataset (Hugging Face)</a
           ><a class="pill" href="https://github.com/swapp-lab/MLIRBench"
             ><i aria-hidden="true" class="fa-brands fa-github"></i> Code</a
           ><a class="pill secondary" href="#get-started"
             ><i aria-hidden="true" class="fa-solid fa-cube"></i> Release</a
+          ><a
+            class="pill"
+            href="https://doi.org/10.5281/zenodo.24237192"
+            ><i aria-hidden="true" class="fa-solid fa-database"></i>Archived Dataset (Zenodo)</a
           >
-        </div>
-        <div class="status">
-          Paper available on arXiv. Software v1.0.0 public release pending.
-        </div>
+        </div> -->
+        <div class="actions">
+  <a class="pill" href="https://arxiv.org/abs/2611.14881">
+    <i aria-hidden="true" class="fa-solid fa-file-pdf"></i> Paper
+  </a>
+
+  <a class="pill" href="https://huggingface.co/datasets/mlirbench/MLIRBench">
+    <i aria-hidden="true" class="fa-solid fa-database"></i> Dataset (Hugging Face)
+  </a>
+
+  <a class="pill" href="https://github.com/swapp-lab/MLIRBench">
+    <i aria-hidden="true" class="fa-brands fa-github"></i> Source Code
+  </a>
+
+  <a class="pill secondary" href="#get-started">
+    <i aria-hidden="true" class="fa-solid fa-cube"></i> Get Started
+  </a>
+
+  <a class="pill" href="https://doi.org/10.5281/zenodo.24237192">
+    <i aria-hidden="true" class="fa-solid fa-database"></i> Dataset (Zenodo)
+  </a>
+
+  <a class="pill" href="https://doi.org/10.5281/zenodo.24309674">
+    <i aria-hidden="true" class="fa-solid fa-box-archive"></i> Artifact (Zenodo)
+  </a>
+</div>
       </header>
       <nav aria-label="Page sections">
         <a href="#abstract">Abstract</a><a href="#framework">Framework</a
@@ -1148,33 +1174,48 @@
           identifying behavioral divergence remains challenging.
         </p>
       </section>
-      <section id="get-started">
-        <h2>Get Started</h2>
-        <p>
-          MLIRBench v1.0.0 is being prepared as a versioned release, with source
-          code, a native AMD64/ARM64 container, and a complete offline
-          distribution. The paper and dataset are separate research resources.
-        </p>
-        <div class="note">
-          <strong>Release status:</strong> The software and container are
-          currently private. Public release links and instructions will be
-          updated after publication approval and public download verification.
-        </div>
-        <div
-          class="actions"
-          style="margin: 23px 0 0; justify-content: flex-start"
-        >
-          <a
-            class="pill secondary"
-            href="https://github.com/swapp-lab/MLIRBench/releases"
-            ><i aria-hidden="true" class="fa-solid fa-tag"></i> Releases</a
-          ><a
-            class="pill secondary"
-            href="https://github.com/orgs/swapp-lab/packages/container/package/mlirbench"
-            ><i aria-hidden="true" class="fa-solid fa-box"></i> Container</a
-          >
-        </div>
-      </section>
+
+<section id="get-started">
+  <h2>Get Started</h2>
+
+  <p>
+    MLIRBench provides an execution-grounded framework for compiler
+    and hardware-aware reasoning, together with benchmark datasets,
+    evaluation pipelines, downstream experiments, and reproducibility
+    resources. Version 1.0.0 includes source code, native AMD64 and
+    ARM64 container support, and a complete offline distribution.
+  </p>
+
+  <div
+    class="actions"
+    style="margin: 23px 0 0; justify-content: flex-start"
+  >
+    <a
+      class="pill secondary"
+      href="https://github.com/swapp-lab/MLIRBench"
+    >
+      <i aria-hidden="true" class="fa-brands fa-github"></i>
+      Source Code
+    </a>
+
+    <a
+  class="pill secondary"
+  href="https://github.com/swapp-lab/MLIRBench/releases"
+>
+  <i aria-hidden="true" class="fa-solid fa-cube"></i>
+  Releases
+</a>
+
+    <a
+      class="pill secondary"
+      href="https://github.com/orgs/swapp-lab/packages/container/package/mlirbench"
+    >
+      <i aria-hidden="true" class="fa-solid fa-box"></i>
+      Container
+    </a>
+  </div>
+</section>
+
       <section id="scope">
         <h2>Scope and Limitations</h2>
         <p>
@@ -1216,17 +1257,13 @@
       url={https://arxiv.org/abs/2611.14881},
       note={Accepted at the 2027 IEEE/ACM International Symposium on Code Generation and Optimization (CGO 2027)}
 }
-}</pre
+</pre
           >
           <span class="metric-note" id="copy-status" role="status"></span>
         </div>
       </section>
       <footer>
         <p>MLIRBench · Iowa State University · SwAPP Lab</p>
-        <p>
-          Figures reproduced from the
-          <a href="https://arxiv.org/abs/2611.14881">MLIRBench preprint</a>.
-        </p>
         <p class="design-credit">
           Design inspired by academic research pages by Google researchers.
         </p>
