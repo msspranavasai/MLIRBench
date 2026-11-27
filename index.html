@@ -1,0 +1,1305 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="MLIRBench: an execution-grounded benchmark and dataset for compiler and hardware-aware reasoning in large language models."
+      name="description"
+    />
+    <meta content="#faf8f5" name="theme-color" />
+    <meta
+      content="MLIRBench | Compiler and Hardware-Aware Reasoning"
+      property="og:title"
+    />
+    <meta
+      content="1,768 MLIR program pairs, 15,912 reasoning records, nine models, and two downstream tasks."
+      property="og:description"
+    />
+    <title>
+      MLIRBench | A Benchmark and Dataset for Compiler and Hardware-Aware
+      Reasoning
+    </title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cardinal: #c8102e;
+        --gold: #f1be48;
+        --accent: #a6192e;
+        --ink: #334155;
+        --muted: #64748b;
+        --line: #e8e2dc;
+        --paper: #fff;
+        --wash: #faf8f5;
+        --rose: #fbf1f2;
+        --cream: #fff8e7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background-color: var(--wash);
+        background-image: radial-gradient(#dfd7d0 0.65px, transparent 0.65px);
+        background-size: 24px 24px;
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+        font-weight: 300;
+        line-height: 1.8;
+      }
+      main {
+        max-width: 1012px;
+        width: calc(100% - 40px);
+        margin: 60px auto;
+        padding: 55px 80px 35px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--cardinal);
+        border-radius: 12px;
+        box-shadow: 0 10px 26px #29201b09;
+        overflow: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        line-height: 1.15;
+        color: #27272d;
+        margin: 0;
+      }
+      header {
+        text-align: center;
+      }
+      .venue {
+        display: inline-block;
+        font-weight: 500;
+        font-size: 0.78rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 16px;
+      }
+      .venue:before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        margin-right: 8px;
+        vertical-align: 2px;
+      }
+      h1 {
+        font-size: 3.5rem;
+        letter-spacing: -1px;
+        line-height: 1.1;
+        margin: 0 0 20px;
+        color: #852137;
+        background: linear-gradient(120deg, #391e2a 18%, #a6192e 85%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .subtitle {
+        font-size: 1.2rem;
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 auto 32px;
+        max-width: 720px;
+        letter-spacing: 0.2px;
+      }
+      .authors {
+        font-size: 1.1rem;
+        background: var(--rose);
+        border: 1px solid #f1dfe2;
+        border-radius: 8px;
+        padding: 17px 18px;
+        margin: 0 auto 25px;
+        line-height: 1.8;
+      }
+      .authors a {
+        color: var(--ink);
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .authors a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .authors sup {
+        color: var(--accent);
+        font-weight: 300;
+      }
+      .institution {
+        display: block;
+        margin-top: 8px;
+        color: #73616a;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
+      .equal {
+        display: block;
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 24px 0 18px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 13px 31px;
+        background: #2f2930;
+        color: white;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+        box-shadow: 0 3px 8px #28232812;
+      }
+      .pill:first-child {
+        background: var(--accent);
+      }
+      .pill:hover {
+        background: #802034;
+        color: white;
+        transform: translateY(-2px);
+      }
+      .status {
+        font-size: 0.77rem;
+        color: var(--muted);
+        margin: 0 0 32px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px 18px;
+        border-block: 1px solid var(--line);
+        padding: 11px 0;
+        margin: 0 0 28px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+      nav a {
+        color: #6b5960;
+        text-decoration: none;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      nav a:hover {
+        color: var(--accent);
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #b58428;
+        outline-offset: 4px;
+      }
+      section {
+        scroll-margin-top: 20px;
+      }
+      h2 {
+        font-size: 2rem;
+        margin: 48px 0 25px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      h2:after {
+        content: "";
+        display: block;
+        background: var(--gold);
+        width: 37px;
+        height: 2px;
+        position: relative;
+        top: 14px;
+      }
+      h3 {
+        font-size: 1.6rem;
+        margin: 28px 0 12px;
+      }
+      p {
+        font-size: 1.05rem;
+        text-align: justify;
+        margin: 0 0 20px;
+        color: #475569;
+      }
+      strong {
+        font-weight: 600;
+      }
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      code {
+        font-size: 0.88em;
+      }
+      p code,
+      td code {
+        background: #f5f1ed;
+        border-radius: 4px;
+        padding: 2px 5px;
+        color: #724254;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin: 29px 0 36px;
+      }
+      .stat {
+        padding: 23px 12px;
+        background: var(--rose);
+        border-radius: 8px;
+        text-align: center;
+      }
+      .stat b {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #852137;
+        line-height: 1.35;
+        margin-bottom: 5px;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat span {
+        font-size: 0.9rem;
+        color: #554750;
+        font-weight: 400;
+      }
+      .highlight {
+        background: var(--cream);
+        border-left: 4px solid #c79635;
+        border-radius: 0 8px 8px 0;
+        padding: 23px 29px;
+        margin: 33px 0;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        font-weight: 400;
+        color: #694b16;
+      }
+      .highlight strong {
+        color: #70491a;
+      }
+      figure {
+        margin: 35px 0;
+        padding: 23px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 4px 15px #29201b06;
+      }
+      figcaption {
+        padding-top: 15px;
+        margin-top: 20px;
+        border-top: 1px dashed var(--line);
+        font-size: 0.95rem;
+        color: var(--muted);
+        text-align: justify;
+        line-height: 1.6;
+      }
+      .figure-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.73rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: #80616b;
+        margin-bottom: 15px;
+      }
+      .figure-meta a {
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+        text-decoration: none;
+      }
+      .figure-image {
+        display: block;
+        cursor: zoom-in;
+      }
+      .figure-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        border-radius: 3px;
+      }
+      .figure-image.compact img {
+        max-width: 640px;
+      }
+      .figure-title {
+        font-weight: 500;
+        margin-bottom: 14px;
+      }
+      .splitbar {
+        display: flex;
+        height: 30px;
+        border-radius: 5px;
+        overflow: hidden;
+        color: white;
+        font-weight: 500;
+        font-size: 0.82rem;
+        margin: 10px 0 12px;
+      }
+      .splitbar div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #a6192e;
+      }
+      .splitbar div:last-child {
+        background: #786070;
+      }
+      .labels {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 20px 0 0;
+      }
+      .label-card {
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #faf8f5;
+        padding: 13px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      .label-card b {
+        display: block;
+        color: #766032;
+        margin-bottom: 5px;
+      }
+      .label-card:last-child b {
+        color: var(--accent);
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 10px 11px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #faf6f2;
+        font-weight: 600;
+      }
+      td:not(:first-child),
+      th:not(:first-child) {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .note {
+        border: 1px solid var(--line);
+        padding: 15px 18px;
+        background: #faf8f5;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #475569;
+      }
+      .code-wrap {
+        position: relative;
+      }
+      pre {
+        background: #f7f5f3;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        font-size: 0.95rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+        color: #334155;
+        margin: 12px 0 22px;
+      }
+      .copy {
+        border: 1px solid #dfd4d4;
+        background: white;
+        border-radius: 6px;
+        font:
+          500 0.76rem Inter,
+          sans-serif;
+        padding: 7px 10px;
+        cursor: pointer;
+        color: var(--accent);
+        float: right;
+        margin: 0 0 8px 10px;
+      }
+      .copy:hover {
+        background: var(--rose);
+      }
+      .metric-note {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 42px;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.77rem;
+      }
+      footer p {
+        font-size: inherit;
+        text-align: center;
+        margin: 5px 0;
+        color: inherit;
+      }
+      .design-credit {
+        font-size: 0.72rem;
+        font-style: italic;
+        color: #77717a;
+        margin-top: 16px !important;
+      }
+      dialog {
+        max-width: 96vw;
+        max-height: 94vh;
+        width: min(1500px, 96vw);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0;
+        overflow: auto;
+        background: white;
+      }
+      dialog::backdrop {
+        background: #211b23eb;
+      }
+      .zoom-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 17px;
+        background: #faf8f5;
+        border-bottom: 1px solid var(--line);
+        gap: 10px;
+        font-size: 0.84rem;
+        font-weight: 500;
+      }
+      .zoom-head button {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 6px 10px;
+        cursor: pointer;
+        color: var(--accent);
+        font: inherit;
+      }
+      .zoom-stage {
+        overflow: auto;
+        max-height: 79vh;
+        padding: 14px;
+      }
+      .zoom-stage img {
+        display: block;
+        width: 100%;
+        height: auto;
+        cursor: zoom-in;
+      }
+      .zoom-stage img.zoomed {
+        width: max(100%, 2200px);
+        max-width: none;
+        cursor: zoom-out;
+      }
+      @media (max-width: 768px) {
+        main {
+          width: calc(100% - 20px);
+          margin: 20px auto 32px;
+          padding: 37px 25px 26px;
+        }
+        h1 {
+          font-size: 2.7rem;
+        }
+        .subtitle {
+          font-size: 1.03rem;
+          margin-bottom: 24px;
+        }
+        .authors {
+          font-size: 0.97rem;
+          padding: 14px;
+        }
+        .actions {
+          gap: 8px;
+        }
+        .pill {
+          padding: 12px 24px;
+          font-size: 0.9rem;
+        }
+        .stats {
+          gap: 8px;
+        }
+        .stat {
+          padding: 15px 8px;
+        }
+        .stat b {
+          font-size: 1.4rem;
+        }
+        .stat span {
+          font-size: 0.78rem;
+        }
+        h2 {
+          margin-top: 38px;
+        }
+        .highlight {
+          padding: 18px 20px;
+          font-size: 1rem;
+        }
+        figure {
+          padding: 13px;
+          margin: 25px 0;
+        }
+        p,
+        figcaption {
+          text-align: left;
+        }
+        .labels {
+          gap: 6px;
+        }
+        .label-card {
+          padding: 8px;
+        }
+        nav {
+          gap: 7px 15px;
+        }
+      }
+      @media (max-width: 420px) {
+        main {
+          padding-inline: 17px;
+        }
+        .actions .pill {
+          flex: 1 1 43%;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .labels {
+          grid-template-columns: 1fr;
+        }
+        .figure-meta {
+          font-size: 0.65rem;
+        }
+        .subtitle {
+          font-size: 1rem;
+        }
+        h1 {
+          font-size: 2.6rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="venue">Accepted at CGO 2027</div>
+        <h1>MLIRBench</h1>
+        <div class="subtitle">
+          A Benchmark and Dataset for Compiler and Hardware-Aware Reasoning
+        </div>
+        <div class="authors">
+          <a href="https://www.cs.iastate.edu/people/pranava-maganti"
+            >Pranava Sai Maganti</a
+          ><sup>*</sup>, Meghasyam Peddireddy<sup>*</sup>, Muzakker Hossain,<br />Kaining
+          Gao<sup>*</sup>, Farhan Ahmed, and Ali Jannesari<span
+            class="institution"
+            >Iowa State University · SwAPP Lab</span
+          ><span class="equal">* Equal contribution</span>
+        </div>
+        <div class="actions">
+          <a class="pill" href="https://arxiv.org/abs/2611.14881"
+            ><i aria-hidden="true" class="fa-solid fa-file-pdf"></i> Paper</a
+          ><a
+            class="pill"
+            href="https://huggingface.co/datasets/mlirbench/MLIRBench"
+            ><i aria-hidden="true" class="fa-solid fa-database"></i> Dataset</a
+          ><a class="pill" href="https://github.com/swapp-lab/MLIRBench"
+            ><i aria-hidden="true" class="fa-brands fa-github"></i> Code</a
+          ><a class="pill secondary" href="#get-started"
+            ><i aria-hidden="true" class="fa-solid fa-cube"></i> Release</a
+          >
+        </div>
+        <div class="status">
+          Paper available on arXiv. Software v1.0.0 public release pending.
+        </div>
+      </header>
+      <nav aria-label="Page sections">
+        <a href="#abstract">Abstract</a><a href="#framework">Framework</a
+        ><a href="#dataset">Dataset</a><a href="#results">Findings</a
+        ><a href="#get-started">Release</a
+        ><a href="#acknowledgements">Acknowledgements</a
+        ><a href="#citation">Citation</a>
+      </nav>
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>
+          Large language models perform well on many source-code tasks, but
+          whether they understand the semantics of compiler intermediate
+          representations remains less clear.
+          <strong>MLIRBench</strong> addresses this question using a multi-agent
+          pipeline that generates controlled mutations, validates their behavior
+          through execution, and evaluates reasoning over pairs of
+          <code>torch</code> and <code>linalg</code> programs. The benchmark
+          distinguishes preserved behavior, changed behavior, and verification,
+          compilation or execution failure. Evaluation of nine models reveals a
+          gap between high-level semantic classification and concrete execution
+          reasoning. Two downstream tasks further investigate whether
+          execution-derived supervision transfers to compiler optimization and
+          unseen program families.
+        </p>
+        <div class="highlight">
+          <strong>Key finding:</strong> Gemini 3.1 Pro reaches
+          <strong>92.65% hard-label accuracy</strong>, yet scores only
+          <strong>5.04/10</strong> on concrete result behavior. Choosing the
+          correct semantic label is not the same as accurately predicting
+          program execution.
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b>1,768</b><span>Validated program pairs</span>
+          </div>
+          <div class="stat"><b>15,912</b><span>Reasoning records</span></div>
+          <div class="stat"><b>9</b><span>Language models</span></div>
+        </div>
+      </section>
+      <section id="framework">
+        <h2>The Multi-Agent Framework</h2>
+        <p>
+          MLIRBench separates benchmark construction from model evaluation. Its
+          four agents generate mutations, establish execution-derived reference
+          behavior, elicit model predictions without access to executed outputs,
+          and score those predictions against the reference evidence.
+        </p>
+        <figure id="figure-1">
+          <div class="figure-meta">
+            <span>Figure 1 · Framework overview</span
+            ><a href="figures/01-framework.png" rel="noopener" target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 1: Framework overview"
+            class="figure-image"
+            data-figure="Figure 1 · Framework overview"
+            href="figures/01-framework.png"
+            ><img
+              alt="Original framework diagram: benchmark construction and execution-hidden evaluation."
+              height="950"
+              loading="eager"
+              src="figures/01-framework.png"
+              width="2550"
+          /></a>
+          <figcaption>
+            <strong>Figure 1.</strong> Execution evidence determines the
+            ground-truth label and remains hidden from the evaluated model.
+            <a href="https://arxiv.org/html/2611.14881v1"
+              >Source: MLIRBench paper.</a
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section id="dataset">
+        <h2>The MLIRBench Dataset</h2>
+        <p>
+          The benchmark starts from 40 PyTorch source programs and uses 46
+          mutation rules across five mutation levels. The two dialects represent
+          distinct levels of abstraction, from framework-level operators to
+          structured tensor computations.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>40</b><span>Source programs</span></div>
+          <div class="stat"><b>46</b><span>Mutation rules</span></div>
+          <div class="stat"><b>5</b><span>Mutation levels</span></div>
+        </div>
+        <figure id="figure-2">
+          <div class="figure-meta">
+            <span>Figure 2 · Dataset construction</span
+            ><a href="figures/02-dataset.png" rel="noopener" target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 2: Dataset construction"
+            class="figure-image"
+            data-figure="Figure 2 · Dataset construction"
+            href="figures/02-dataset.png"
+            ><img
+              alt="Dataset construction pipeline, from PyTorch seeds through dialect-specific mutation and execution validation."
+              height="552"
+              loading="lazy"
+              src="figures/02-dataset.png"
+              width="2856"
+          /></a>
+          <figcaption>
+            <strong>Figure 2.</strong> 40 curated source programs produce 1,768
+            validated pairs across torch and linalg.
+            <a href="https://arxiv.org/html/2611.14881v1"
+              >Source: MLIRBench paper.</a
+            >
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="figure-title">Program pairs by dialect</div>
+          <div
+            aria-label="888 linalg pairs and 880 torch pairs"
+            class="splitbar"
+            role="img"
+          >
+            <div style="width: 50.2262%">888 linalg</div>
+            <div style="width: 49.7738%">880 torch</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dialect</th>
+                  <th>Pairs</th>
+                  <th>Rules</th>
+                  <th>Records</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>linalg</code></td>
+                  <td>888</td>
+                  <td>24</td>
+                  <td>7,992</td>
+                </tr>
+                <tr>
+                  <td><code>torch</code></td>
+                  <td>880</td>
+                  <td>22</td>
+                  <td>7,920</td>
+                </tr>
+                <tr>
+                  <td><strong>Total</strong></td>
+                  <td><strong>1,768</strong></td>
+                  <td><strong>46</strong></td>
+                  <td><strong>15,912</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="labels">
+            <div class="label-card"><b>EQUIV</b>Matching observed behavior</div>
+            <div class="label-card">
+              <b>DIVERGE</b>Different observed outputs
+            </div>
+            <div class="label-card">
+              <b>ERROR</b>Verification, compilation or execution failure
+            </div>
+          </div>
+          <figcaption>
+            Dataset composition and semantic outcomes. Labels describe behavior
+            under the benchmark execution conditions, not universal equivalence
+            proofs.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="results">
+        <h2>Finding 1: Semantic Classification Is Not Execution Reasoning</h2>
+        <p>
+          The evaluation includes five open-weight and four proprietary models.
+          The reported scores distinguish semantic classification from detailed
+          prediction of execution behavior, revealing different aspects of
+          compiler reasoning.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <b>92.65%</b><span>Best hard-label accuracy</span>
+          </div>
+          <div class="stat"><b>74.18</b><span>Best aggregate score</span></div>
+          <div class="stat">
+            <b>5.04/10</b><span>Result behavior · Gemini</span>
+          </div>
+        </div>
+        <figure id="figure-3">
+          <div class="figure-meta">
+            <span>Figure 3 · Nine-model benchmark</span
+            ><a href="figures/03-benchmark.png" rel="noopener" target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 3: Nine-model benchmark"
+            class="figure-image"
+            data-figure="Figure 3 · Nine-model benchmark"
+            href="figures/03-benchmark.png"
+            ><img
+              alt="Normalized label accuracy, result-behavior and explanation scores for all nine models on Linalg and Torch."
+              height="1036"
+              loading="lazy"
+              src="figures/03-benchmark.png"
+              width="3667"
+          /></a>
+          <figcaption>
+            <strong>Figure 3.</strong> Label accuracy includes all attempts;
+            result and explanation scores are normalized by their maxima and
+            averaged over valid responses.
+            <a href="https://arxiv.org/html/2611.14881v1"
+              >Source: MLIRBench paper.</a
+            >
+          </figcaption>
+        </figure>
+        <p>
+          Gemini 3.1 Pro leads the benchmark with an aggregate score of 74.18
+          and 92.65% hard-label accuracy. Among scored predictions, it
+          recognizes 97.02% of ERROR cases but only 68.73% of DIVERGE cases. The
+          gap highlights why correct labels alone are not sufficient evidence of
+          detailed compiler reasoning.
+        </p>
+      </section>
+      <section id="mutation-findings">
+        <h2>Finding 2: Mutation Type Matters</h2>
+        <p>
+          Behavioral changes and compiler-legality constraints expose different
+          weaknesses. Level-2 parameter mutations have the highest divergence
+          rates in both dialects, while many models struggle with
+          failure-inducing Level-5 mutations. Validation of each generated
+          mutation remains essential, even with a stronger generator.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>52%</b><span>Linalg L2 divergence</span></div>
+          <div class="stat">
+            <b>55%</b><span>Torch T2 divergence (see paper note)</span>
+          </div>
+          <div class="stat">
+            <b>338</b><span>Expected-invalid L5/T5 pairs</span>
+          </div>
+        </div>
+        <p>
+          These values are reported in Table 6 of the paper; the Torch T2 row
+          includes 25 runtime-error pairs with changed input signatures. The
+          paper separately reports a 47% divergence rate for the remaining 135
+          matched-input pairs. The execution-grounded labels depend on the fixed
+          evaluation configuration.
+        </p>
+      </section>
+      <section id="optimization">
+        <h2>Finding 3: Compiler-Grounded Optimization Prediction</h2>
+        <p>
+          MLIRBench-derived supervision improves prediction of real compiler
+          transformation benefits using only the original program and its static
+          structure. We evaluate Linalg elementwise fusion and Torch
+          simplification on family-disjoint folds, comparing zero-shot,
+          three-shot and LoRA-based supervised fine-tuning.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>60.9%</b><span>Linalg SFT macro-F1</span></div>
+          <div class="stat"><b>48.0%</b><span>Torch SFT macro-F1</span></div>
+          <div class="stat">
+            <b>1,380</b><span>Compiler-valid task programs</span>
+          </div>
+        </div>
+        <figure id="figure-4">
+          <div class="figure-meta">
+            <span>Figure 4 · Optimization-benefit prediction</span
+            ><a
+              href="figures/04-optimization.png"
+              rel="noopener"
+              target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 4: Optimization-benefit prediction"
+            class="figure-image"
+            data-figure="Figure 4 · Optimization-benefit prediction"
+            href="figures/04-optimization.png"
+            ><img
+              alt="Macro-F1 for Linalg fusion and Torch simplification across zero-shot, few-shot and supervised fine-tuning."
+              height="2038"
+              loading="lazy"
+              src="figures/04-optimization.png"
+              width="3319"
+          /></a>
+          <figcaption>
+            <strong>Figure 4.</strong> Fine-tuning improves macro-F1 for both
+            dialects.
+            <a href="https://arxiv.org/html/2611.14881v1"
+              >Source: MLIRBench paper.</a
+            >
+          </figcaption>
+        </figure>
+        <p>
+          Fine-tuning raises macro-F1 from 26.8% to 60.9% for Linalg and from
+          9.3% to 48.0% for Torch. Three-shot prompting yields 24.1% and 22.1%,
+          respectively. The per-class results show where the benefit categories
+          remain difficult to distinguish.
+        </p>
+        <figure id="figure-7">
+          <div class="figure-meta">
+            <span>Figure 7 · Per-class optimization performance</span
+            ><a
+              href="figures/07-optimization-per-class.png"
+              rel="noopener"
+              target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 7: Per-class optimization performance"
+            class="figure-image"
+            data-figure="Figure 7 · Per-class optimization performance"
+            href="figures/07-optimization-per-class.png"
+            ><img
+              alt="Per-class F1 for low, medium and high benefit in Linalg fusion and Torch simplification."
+              height="2038"
+              loading="lazy"
+              src="figures/07-optimization-per-class.png"
+              width="3319"
+          /></a>
+          <figcaption>
+            <strong>Figure 7.</strong> Per-class F1 for the final Task 1 SFT
+            models, broken down by compiler-observed optimization benefit. From
+            Appendix G of the paper.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="riscv">
+        <h2>Finding 4: From IR-Level Benefit to RISC-V Code Generation</h2>
+        <p>
+          We lower original and fusion-transformed Linalg programs through the
+          same RISC-V backend configuration and compare static instruction
+          streams. Medium- and high-benefit programs are more likely to show
+          backend improvement than low-benefit programs.
+        </p>
+        <figure id="figure-5">
+          <div class="figure-meta">
+            <span>Figure 5 · RISC-V backend comparison</span
+            ><a href="figures/05-riscv.png" rel="noopener" target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 5: RISC-V backend comparison"
+            class="figure-image compact"
+            data-figure="Figure 5 · RISC-V backend comparison"
+            href="figures/05-riscv.png"
+            ><img
+              alt="RISC-V static instruction-stream improvement grouped by IR-level fusion-benefit class."
+              height="1160"
+              loading="lazy"
+              src="figures/05-riscv.png"
+              width="1800"
+          /></a>
+          <figcaption>
+            <strong>Figure 5.</strong> Improvement is observed in 1.7% of Low,
+            31.6% of Medium and 24.9% of High cases. This is a static
+            code-generation comparison, not a measured runtime speedup.
+            <a href="https://arxiv.org/html/2611.14881v1"
+              >Source: MLIRBench paper.</a
+            >
+          </figcaption>
+        </figure>
+        <p>
+          Backend improvement here means fewer generated static instructions,
+          not measured runtime acceleration or cycle-level performance.
+        </p>
+      </section>
+      <section id="semantic">
+        <h2>Finding 5: Semantic Supervision Transfers to Unseen Families</h2>
+        <p>
+          Task 2 evaluates whether execution-grounded semantic supervision
+          generalizes beyond training examples. Qwen2.5-Coder-14B-Instruct is
+          evaluated using family-disjoint train, validation and test partitions,
+          so related mutations cannot cross the split.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>84.3%</b><span>Fine-tuned accuracy</span></div>
+          <div class="stat"><b>80.9%</b><span>Fine-tuned macro-F1</span></div>
+          <div class="stat"><b>80.4%</b><span>Torch macro-F1</span></div>
+        </div>
+        <figure id="figure-6">
+          <div class="figure-meta">
+            <span>Figure 6 · Semantic supervision transfer</span
+            ><a href="figures/06-semantic.png" rel="noopener" target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 6: Semantic supervision transfer"
+            class="figure-image"
+            data-figure="Figure 6 · Semantic supervision transfer"
+            href="figures/06-semantic.png"
+            ><img
+              alt="Accuracy and macro-F1 on held-out program families for zero-shot, six-shot and fine-tuned models."
+              height="1895"
+              loading="lazy"
+              src="figures/06-semantic.png"
+              width="4039"
+          /></a>
+          <figcaption>
+            <strong>Figure 6.</strong> Fine-tuning reaches 84.3% accuracy and
+            80.9% macro-F1.
+            <a href="https://arxiv.org/html/2611.14881v1"
+              >Source: MLIRBench paper.</a
+            >
+          </figcaption>
+        </figure>
+        <p>
+          Zero-shot prompting reaches 57.8% accuracy and 48.5% macro-F1;
+          six-shot prompting reaches 56.1% accuracy and 53.2% macro-F1.
+          Fine-tuning improves both metrics and reaches 80.8% macro-F1 on Linalg
+          and 80.4% on Torch.
+        </p>
+      </section>
+      <section id="safety">
+        <h2>Finding 6: Reducing False Equivalence</h2>
+        <p>
+          Beyond aggregate accuracy, a critical error is predicting EQUIV for a
+          pair whose execution-derived label is DIVERGE or ERROR. Such
+          false-equivalence predictions can lead to incorrect assumptions about
+          the safety of a compiler transformation.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <b>59.1%</b><span>Zero-shot false equivalence</span>
+          </div>
+          <div class="stat">
+            <b>27.4%</b><span>Six-shot false equivalence</span>
+          </div>
+          <div class="stat">
+            <b>24.1%</b><span>Fine-tuned false equivalence</span>
+          </div>
+        </div>
+        <figure id="figure-8">
+          <div class="figure-meta">
+            <span>Figure 8 · Semantic safety and class-level performance</span
+            ><a
+              href="figures/08-semantic-safety.png"
+              rel="noopener"
+              target="_blank"
+              >Open original ↗</a
+            >
+          </div>
+          <a
+            aria-label="Enlarge figure 8: Semantic safety and class-level performance"
+            class="figure-image"
+            data-figure="Figure 8 · Semantic safety and class-level performance"
+            href="figures/08-semantic-safety.png"
+            ><img
+              alt="Per-class F1 for EQUIV, DIVERGE and ERROR, and false-equivalence rate across zero-shot, six-shot and SFT."
+              height="1977"
+              loading="lazy"
+              src="figures/08-semantic-safety.png"
+              width="4519"
+          /></a>
+          <figcaption>
+            <strong>Figure 8.</strong> Additional Task 2 analysis: class-level
+            F1 and the false-equivalence rate for unsafe DIVERGE or ERROR pairs
+            predicted as EQUIV. From Appendix G of the paper.
+          </figcaption>
+        </figure>
+        <p>
+          The final fine-tuned model achieves per-class F1 of 88.1% for EQUIV,
+          59.7% for DIVERGE, and 94.8% for ERROR. These results reveal
+          meaningful improvement in semantic classification while showing that
+          identifying behavioral divergence remains challenging.
+        </p>
+      </section>
+      <section id="get-started">
+        <h2>Get Started</h2>
+        <p>
+          MLIRBench v1.0.0 is being prepared as a versioned release, with source
+          code, a native AMD64/ARM64 container, and a complete offline
+          distribution. The paper and dataset are separate research resources.
+        </p>
+        <div class="note">
+          <strong>Release status:</strong> The software and container are
+          currently private. Public release links and instructions will be
+          updated after publication approval and public download verification.
+        </div>
+        <div
+          class="actions"
+          style="margin: 23px 0 0; justify-content: flex-start"
+        >
+          <a
+            class="pill secondary"
+            href="https://github.com/swapp-lab/MLIRBench/releases"
+            ><i aria-hidden="true" class="fa-solid fa-tag"></i> Releases</a
+          ><a
+            class="pill secondary"
+            href="https://github.com/orgs/swapp-lab/packages/container/package/mlirbench"
+            ><i aria-hidden="true" class="fa-solid fa-box"></i> Container</a
+          >
+        </div>
+      </section>
+      <section id="scope">
+        <h2>Scope and Limitations</h2>
+        <p>
+          The study covers two MLIR dialects, 40 source programs and a fixed
+          execution configuration. The reported labels and scores should be
+          interpreted within those conditions. See the paper's limitations and
+          appendix for compiler configuration, evaluation protocol and
+          downstream experimental details.
+        </p>
+      </section>
+      <section id="acknowledgements">
+        <h2>Acknowledgements</h2>
+        <p>
+          This work was supported by the Gemini Academic Program Award, which
+          provided access to Gemini models and computational resources for the
+          experiments. The research was also partially supported by HPC@ISU
+          equipment at Iowa State University, some of which was purchased with
+          funding from the National Science Foundation under MRI grant numbers
+          1726447 and 2018594. We thank Dr. Simanta Mitra for his guidance and
+          support during our Senior Design course at Iowa State University and
+          for facilitating our involvement in this project.
+        </p>
+      </section>
+      <section id="citation">
+        <h2>Citation</h2>
+        <p>If you use MLIRBench in your research, please cite the paper:</p>
+        <div class="code-wrap">
+          <button class="copy" data-copy="bibtex" type="button">
+            Copy BibTeX
+          </button>
+          <pre id="bibtex">
+@misc{maganti2026mlirbenchbenchmarkdataset,
+      title={MLIRBench - A Benchmark and Dataset for Compiler and Hardware-Aware Reasoning}, 
+      author={Pranava Sai Maganti and Meghasyam Peddireddy and Muzakker Hossain and Kaining Gao and Farhan Ahmed and Ali Jannesari},
+      year={2026},
+      eprint={2611.14881},
+      archivePrefix={arXiv},
+      primaryClass={cs.PL},
+      url={https://arxiv.org/abs/2611.14881},
+      note={Accepted at the 2027 IEEE/ACM International Symposium on Code Generation and Optimization (CGO 2027)}
+}
+}</pre
+          >
+          <span class="metric-note" id="copy-status" role="status"></span>
+        </div>
+      </section>
+      <footer>
+        <p>MLIRBench · Iowa State University · SwAPP Lab</p>
+        <p>
+          Figures reproduced from the
+          <a href="https://arxiv.org/abs/2611.14881">MLIRBench preprint</a>.
+        </p>
+        <p class="design-credit">
+          Design inspired by academic research pages by Google researchers.
+        </p>
+      </footer>
+    </main>
+    <dialog aria-labelledby="zoom-title" id="figure-dialog">
+      <div class="zoom-head">
+        <span id="zoom-title">Paper figure</span
+        ><button id="zoom-toggle" type="button">Zoom in</button
+        ><button aria-label="Close figure" id="zoom-close" type="button">
+          Close ×
+        </button>
+      </div>
+      <div class="zoom-stage"><img alt="" id="zoom-img" /></div>
+    </dialog>
+    <script>
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const source = document.getElementById(button.dataset.copy);
+          const status = document.getElementById("copy-status");
+          try {
+            await navigator.clipboard.writeText(source.textContent);
+            button.textContent = "Copied!";
+            status.textContent = "BibTeX copied.";
+            setTimeout(() => (button.textContent = "Copy BibTeX"), 2000);
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(source);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            status.textContent =
+              "BibTeX selected. Press Ctrl+C or Command+C to copy.";
+          }
+        }),
+      );
+
+      const dialog = document.getElementById("figure-dialog"),
+        zi = document.getElementById("zoom-img"),
+        zt = document.getElementById("zoom-toggle");
+      let opener;
+      function toggleZoom() {
+        let state = zi.classList.toggle("zoomed");
+        zt.textContent = state ? "Zoom out" : "Zoom in";
+      }
+      document.querySelectorAll("[data-figure]").forEach((a) =>
+        a.addEventListener("click", (e) => {
+          if (
+            e.ctrlKey ||
+            e.metaKey ||
+            e.shiftKey ||
+            e.altKey ||
+            !dialog.showModal
+          )
+            return;
+          e.preventDefault();
+          opener = a;
+          zi.src = a.href;
+          zi.alt = a.querySelector("img").alt;
+          zi.classList.remove("zoomed");
+          zt.textContent = "Zoom in";
+          document.getElementById("zoom-title").textContent = a.dataset.figure;
+          dialog.showModal();
+          document.querySelector(".zoom-stage").scrollTo(0, 0);
+        }),
+      );
+      zt.addEventListener("click", toggleZoom);
+      zi.addEventListener("click", toggleZoom);
+      document
+        .getElementById("zoom-close")
+        .addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("close", () => {
+        zi.removeAttribute("src");
+        if (opener) opener.focus();
+      });
+    </script>
+  </body>
+</html>
