@@ -337,12 +337,21 @@
         color: #80616b;
         margin-bottom: 15px;
       }
-      .figure-meta a {
-        font-weight: 400;
-        letter-spacing: 0;
-        text-transform: none;
-        text-decoration: none;
-      }
+       .figure-meta a {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.figure-meta a i {
+  font-size: 0.85em;
+}
       .figure-image {
         display: block;
         cursor: zoom-in;
@@ -656,23 +665,6 @@
           </span
           ><span class="equal">* Equal contribution</span>
         </div>
-        <!-- <div class="actions">
-          <a class="pill" href="https://arxiv.org/abs/2611.14881"
-            ><i aria-hidden="true" class="fa-solid fa-file-pdf"></i> Paper</a
-          ><a
-            class="pill"
-            href="https://huggingface.co/datasets/mlirbench/MLIRBench"
-            ><i aria-hidden="true" class="fa-solid fa-database"></i>Dataset (Hugging Face)</a
-          ><a class="pill" href="https://github.com/swapp-lab/MLIRBench"
-            ><i aria-hidden="true" class="fa-brands fa-github"></i> Code</a
-          ><a class="pill secondary" href="#get-started"
-            ><i aria-hidden="true" class="fa-solid fa-cube"></i> Release</a
-          ><a
-            class="pill"
-            href="https://doi.org/10.5281/zenodo.24237192"
-            ><i aria-hidden="true" class="fa-solid fa-database"></i>Archived Dataset (Zenodo)</a
-          >
-        </div> -->
         <div class="actions">
   <a class="pill" href="https://arxiv.org/abs/2611.14881">
     <i aria-hidden="true" class="fa-solid fa-file-pdf"></i> Paper
@@ -750,7 +742,7 @@
           <div class="figure-meta">
             <span>Figure 1 · Framework overview</span
             ><a href="figures/01-framework.png" rel="noopener" target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
@@ -791,7 +783,7 @@
           <div class="figure-meta">
             <span>Figure 2 · Dataset construction</span
             ><a href="figures/02-dataset.png" rel="noopener" target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
@@ -893,7 +885,7 @@
           <div class="figure-meta">
             <span>Figure 3 · Nine-model benchmark</span
             ><a href="figures/03-benchmark.png" rel="noopener" target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
@@ -974,7 +966,7 @@
               href="figures/04-optimization.png"
               rel="noopener"
               target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
@@ -1010,7 +1002,7 @@
               href="figures/07-optimization-per-class.png"
               rel="noopener"
               target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
@@ -1044,7 +1036,7 @@
           <div class="figure-meta">
             <span>Figure 5 · RISC-V backend comparison</span
             ><a href="figures/05-riscv.png" rel="noopener" target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
@@ -1090,7 +1082,7 @@
           <div class="figure-meta">
             <span>Figure 6 · Semantic supervision transfer</span
             ><a href="figures/06-semantic.png" rel="noopener" target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
@@ -1146,7 +1138,7 @@
               href="figures/08-semantic-safety.png"
               rel="noopener"
               target="_blank"
-              >Open original ↗</a
+              >Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
             >
           </div>
           <a
